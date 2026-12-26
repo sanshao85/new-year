@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4eee1">
+  <title>迎春纳福 · 2027 春节贺卡</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <canvas id="ornaments" aria-hidden="true"></canvas>
+      <canvas id="fireworks" aria-hidden="true"></canvas>
+      <div id="snow" aria-hidden="true" hidden></div>
+      <div class="frame" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <div class="brand"><span class="seal" aria-hidden="true">福</span><span>春节贺卡</span></div>
+        <p><time datetime="2027-02-06">2027.02.06</time><span class="masthead-dot" aria-hidden="true"></span>农历正月初一</p>
+      </header>
+
+      <div class="card-content">
+        <p class="edition"><span aria-hidden="true"></span>丁未羊年 · 2027<span aria-hidden="true"></span></p>
+        <h1>迎春纳福</h1>
+        <p class="blessing">新年快乐，阖家安康</p>
+
+        <section class="countdown" aria-labelledby="countdown-title">
+          <h2 id="countdown-title"><span aria-hidden="true"></span><b id="countdown-label">距离春节还有</b><span aria-hidden="true"></span></h2>
+          <div id="clock" class="clock" role="timer">
+            <div class="unit"><strong id="days">--</strong><span>天</span></div>
+            <div class="unit"><strong id="hours">--</strong><span>小时</span></div>
+            <div class="unit"><strong id="minutes">--</strong><span>分钟</span></div>
+            <div class="unit"><strong id="seconds">--</strong><span>秒</span></div>
+          </div>
+          <p id="new-year-message" class="new-year-message" hidden>新岁已至，万事顺遂。</p>
+        </section>
+        <label class="snow-toggle" hidden>
+          <input id="snow-toggle" type="checkbox" role="switch" autocomplete="off">
+          <span class="snow-toggle-track" aria-hidden="true"></span>
+          <span>飘雪</span>
+        </label>
+        <a class="wish-link" href="#wish-wall">去祝福墙留一句 <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+
+    <section class="wish-wall" id="wish-wall" aria-labelledby="wish-wall-title">
+      <div class="wish-wall-inner">
+        <h2 id="wish-wall-title">祝福墙</h2>
+        <form class="wish-form" id="wish-form">
+          <label for="wish-text">写一句新年祝福</label>
+          <div class="wish-form-row">
+            <input id="wish-text" name="wish" type="text" maxlength="80" required
+              aria-describedby="wish-hint">
+            <button type="submit">贴上祝福</button>
+          </div>
+          <p class="wish-hint" id="wish-hint">最多 80 字，祝福保存在当前浏览器。</p>
+          <p class="wish-status" id="wish-status" role="status"></p>
+        </form>
+        <p class="wish-empty" id="wish-empty">来贴上第一句祝福吧。</p>
+        <ul class="wish-list" id="wish-list" aria-label="已贴上的祝福" hidden></ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

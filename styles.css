@@ -1,0 +1,292 @@
+:root {
+  color-scheme: light;
+  font-family: "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  color: #282a24;
+  background: #f4eee1;
+  font-synthesis: none;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, p, h1, h2 { margin: 0; }
+[hidden] { display: none !important; }
+
+.card {
+  --inset: clamp(12px, 2.2vw, 32px);
+  --vermilion: #942d25;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(var(--inset) + 14px) calc(var(--inset) + clamp(12px, 2vw, 28px));
+  background: radial-gradient(ellipse at 50% 40%, #fbf7ed 5%, #f0e7d6 100%);
+}
+
+.card canvas, .frame { position: absolute; pointer-events: none; }
+.card canvas { inset: 0; width: 100%; height: 100%; }
+#ornaments { z-index: -1; }
+#fireworks { z-index: 0; }
+.frame { inset: var(--inset); border: 1px solid #67564255; }
+.frame::before, .frame::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: solid var(--vermilion);
+  opacity: .72;
+}
+.frame::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+.frame::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+
+.masthead, .card-content { position: relative; }
+.masthead, .brand, .masthead p { display: flex; align-items: center; gap: 10px; }
+.masthead { justify-content: space-between; }
+.brand { font-size: 13px; font-weight: 700; letter-spacing: .16em; }
+.seal {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  aspect-ratio: 1;
+  border: 1px solid #77231b;
+  border-radius: 3px 1px 3px 1px;
+  box-shadow: inset 0 0 0 2px #f8eee0a0;
+  transform: rotate(-5deg);
+  color: #fff6e6;
+  background: var(--vermilion);
+  font: 23px/1 "STKaiti", "KaiTi", serif;
+  letter-spacing: 0;
+}
+.masthead p { color: #554f45; font-size: 12px; }
+.masthead time { font-variant-numeric: tabular-nums; }
+.masthead-dot { width: 4px; height: 4px; transform: rotate(45deg); background: var(--vermilion); }
+
+.card-content {
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  width: min(100%, 850px);
+  padding-block: 22px clamp(80px, 21vh, 210px);
+  text-align: center;
+}
+.edition, .countdown h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  letter-spacing: .2em;
+}
+.edition { color: var(--vermilion); font-size: clamp(12px, 2vw, 15px); }
+.edition span, .countdown h2 span { width: 20px; height: 1px; background: currentColor; opacity: .6; }
+h1 {
+  margin: 15px 0 11px;
+  padding-left: .1em;
+  font: 700 clamp(49px, 12vw, 144px)/1.15 "STKaiti", "KaiTi", "Songti SC", "Noto Serif CJK SC", serif;
+  letter-spacing: .1em;
+  color: #24261f;
+}
+.blessing {
+  color: #514b41;
+  font: clamp(17px, 2.7vw, 25px)/1.6 "STKaiti", "KaiTi", "Songti SC", serif;
+  letter-spacing: .2em;
+}
+.countdown { width: min(100%, 414px); margin-top: clamp(29px, 6vh, 56px); }
+.countdown h2 { color: #514b41; font-size: 13px; }
+.clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 15px;
+  padding-block: 10px;
+  border-block: 1px solid #67564260;
+  background: #fbf7ed96;
+}
+.unit { display: grid; justify-items: center; gap: 5px; padding: 3px 0; }
+.unit + .unit { border-left: 1px solid #67564240; }
+.unit strong {
+  color: #292a23;
+  font: clamp(30px, 5vw, 48px)/1 Georgia, "Times New Roman", serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.unit span { font-size: 12px; color: #554f45; }
+.new-year-message { margin-top: 15px; font-size: 17px; }
+
+#snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#snow span {
+  position: absolute;
+  top: -8px;
+  left: var(--left);
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fffcf4;
+  box-shadow: 0 0 2px #71665990;
+  animation: snowfall var(--duration) var(--delay) linear infinite;
+}
+
+@keyframes snowfall {
+  to {
+    top: 100%;
+    transform: translateX(var(--drift));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #snow span {
+    top: var(--rest-top);
+    animation: none;
+  }
+}
+
+.snow-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  padding-inline: 8px;
+  color: #514b41;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.snow-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+}
+
+.snow-toggle-track {
+  display: flex;
+  align-items: center;
+  width: 32px;
+  height: 18px;
+  padding: 2px;
+  border: 1px solid #746356;
+  border-radius: 999px;
+  background: #f0e7d6;
+}
+
+.snow-toggle-track::before {
+  content: "";
+  width: 12px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #746356;
+}
+
+.snow-toggle input:checked + .snow-toggle-track {
+  justify-content: flex-end;
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+}
+
+.snow-toggle input:checked + .snow-toggle-track::before { background: #fbf7ed; }
+.snow-toggle input:focus-visible + .snow-toggle-track { outline: 2px solid var(--vermilion); outline-offset: 3px; }
+
+.wish-link {
+  margin-top: 24px;
+  color: var(--vermilion);
+  font-size: 14px;
+  text-underline-offset: .28em;
+}
+
+.wish-wall {
+  --vermilion: #942d25;
+  padding: clamp(40px, 8vw, 80px) clamp(20px, 6vw, 56px);
+  border-top: 1px solid #67564255;
+  background: radial-gradient(ellipse at 50% 0%, #fbf7ed, #f0e7d6);
+}
+.wish-wall-inner { width: min(100%, 760px); margin-inline: auto; }
+.wish-wall h2 {
+  color: var(--vermilion);
+  font: 700 clamp(34px, 6vw, 52px)/1.2 "STKaiti", "KaiTi", "Songti SC", serif;
+  letter-spacing: .12em;
+  text-align: center;
+}
+.wish-form { width: min(100%, 520px); margin: 26px auto 0; }
+.wish-form label { display: block; margin-bottom: 9px; font-size: 14px; font-weight: 700; }
+.wish-form-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.wish-form input, .wish-form button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #675642;
+  border-radius: 3px;
+  font: inherit;
+}
+.wish-form input { flex: 1 1 12rem; min-width: 0; background: #fffbf2; color: inherit; }
+.wish-form button {
+  flex: 0 0 auto;
+  border-color: var(--vermilion);
+  background: var(--vermilion);
+  color: #fff6e6;
+  cursor: pointer;
+}
+.wish-form button:hover { background: #76251e; }
+.wish-link:focus-visible, .wish-form :focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 3px;
+}
+.wish-hint, .wish-status { margin-top: 8px; color: #554f45; font-size: 13px; }
+.wish-status { min-height: 1.5em; color: var(--vermilion); }
+.wish-empty {
+  margin-top: 18px;
+  padding: 22px;
+  border-block: 1px dashed #67564270;
+  color: #554f45;
+  text-align: center;
+}
+.wish-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 14px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.wish-list li {
+  min-height: 84px;
+  padding: 16px 18px;
+  border: 1px solid #a754433b;
+  border-top: 3px solid #a75443;
+  background: #fbf2df;
+  box-shadow: 0 3px 9px #67564215;
+  color: #542f28;
+  font: 19px/1.55 "STKaiti", "KaiTi", "Songti SC", serif;
+  overflow-wrap: anywhere;
+}
+.wish-list li:nth-child(even) { background: #f8e8dc; }
+
+@media (max-width: 520px) {
+  .masthead, .masthead p { gap: 6px; }
+  .brand { gap: 7px; letter-spacing: .08em; }
+  .seal { width: 27px; font-size: 19px; }
+  h1 { letter-spacing: .06em; padding-left: .06em; }
+}
+@media (max-width: 520px), (max-height: 520px) and (pointer: coarse) {
+  .masthead, .masthead p { flex-wrap: wrap; }
+  .masthead time { white-space: nowrap; }
+  .blessing { font-size: max(1.25rem, clamp(17px, 2.7vw, 25px)); }
+  .new-year-message { font-size: 1.25rem; }
+  .brand, .masthead p, .edition, .countdown h2, .unit span,
+  .snow-toggle, .wish-link, .wish-form label, .wish-hint, .wish-status {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+@media (max-height: 520px) {
+  .card-content { padding-block: 18px 30px; }
+  h1 { margin-block: 7px; font-size: clamp(46px, 16vh, 83px); }
+  .countdown { margin-top: 17px; }
+  .clock { padding-block: 6px; }
+}
